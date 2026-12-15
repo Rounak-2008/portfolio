@@ -78,10 +78,15 @@ window.addEventListener("pointermove", (e) => {
   glow.style.top = `${e.clientY}px`;
 });
 
-// ==================== SCROLL PROGRESS & ACTIVE NAV ====================
+// ==================== SCROLL PROGRESS, ACTIVE NAV & BACK-TO-TOP ====================
 const progressBar = document.getElementById("scroll-progress");
+const backToTopBtn = document.getElementById("back-to-top");
 const navLinks = document.querySelectorAll(".nav-links a[data-section]");
 const sections = document.querySelectorAll("section[id]");
+
+backToTopBtn?.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 
 window.addEventListener("scroll", () => {
   const scrollTop = window.scrollY;
@@ -89,6 +94,7 @@ window.addEventListener("scroll", () => {
   if (progressBar && docHeight > 0) {
     progressBar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
   }
+  backToTopBtn?.classList.toggle("visible", scrollTop > 420);
 
   let current = "";
   sections.forEach((sec) => {
