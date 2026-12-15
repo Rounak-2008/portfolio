@@ -7,10 +7,34 @@
   <meta name="description" content="Portfolio of Rounak Chhablani, First-Year B.Tech Computer Science &amp; AI student at Newton School of Technology, Rishihood University." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="is-loading">
+  <!-- 3D Loading Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="false">
+    <div class="loader-scene">
+      <div class="loader-cube">
+        <div class="cube-face front">AI</div>
+        <div class="cube-face back">CS</div>
+        <div class="cube-face right">ML</div>
+        <div class="cube-face left">RC</div>
+        <div class="cube-face top">01</div>
+        <div class="cube-face bottom">26</div>
+      </div>
+    </div>
+    <div class="loader-meta">
+      <div class="loader-title">ROUNAK.DEV <span class="accent">// INITIALIZING</span></div>
+      <div class="loader-bar-wrap">
+        <div id="loader-bar" class="loader-bar"></div>
+      </div>
+      <div id="loader-percent" class="loader-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- Interactive 3D Neural Field Canvas & Ambient Glow -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
 
   <header class="site-header">
@@ -35,7 +59,7 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero container">
-      <div class="hero-content">
+      <div class="hero-content reveal-3d">
         <div class="status-pill">
           <span class="pulse"></span>
           <span>B.Tech CS &amp; AI &middot; Newton School of Technology, Rishihood University</span>
@@ -45,7 +69,7 @@
         </h1>
         <p class="hero-subtitle">
           First-year Computer Science &amp; Artificial Intelligence undergraduate building
-          AI safety evaluations, automated developer tooling, and full-stack web applications.
+          AI safety evaluations, automated developer tooling, and interactive full-stack applications.
         </p>
         <div class="hero-actions">
           <a href="#projects" class="btn btn-primary">Explore Projects</a>
@@ -60,33 +84,38 @@
         </div>
       </div>
 
-      <div class="hero-card">
-        <div class="avatar-wrap">
-          <img
-            src="https://avatars.githubusercontent.com/u/177443925?v=4"
-            alt="Rounak Chhablani"
-            class="avatar"
-            width="120"
-            height="120"
-          />
-        </div>
-        <div class="profile-meta">
-          <p class="mono-label">@Rounak-2008</p>
-          <h2>Rounak Chhablani</h2>
-          <p class="muted">First-Year B.Tech CS &amp; AI</p>
-        </div>
-        <div class="stats-row">
-          <div class="stat">
-            <span class="stat-val" id="gh-repos">14</span>
-            <span class="stat-label">Public Repos</span>
+      <div class="hero-visual reveal-3d">
+        <div class="orbit-ring ring-1" aria-hidden="true"></div>
+        <div class="orbit-ring ring-2" aria-hidden="true"></div>
+        <div class="hero-card tilt-card">
+          <div class="card-glare"></div>
+          <div class="avatar-wrap depth-2">
+            <img
+              src="https://avatars.githubusercontent.com/u/177443925?v=4"
+              alt="Rounak Chhablani"
+              class="avatar"
+              width="124"
+              height="124"
+            />
           </div>
-          <div class="stat">
-            <span class="stat-val">AI / ML</span>
-            <span class="stat-label">Core Focus</span>
+          <div class="profile-meta depth-1">
+            <p class="mono-label">@Rounak-2008</p>
+            <h2>Rounak Chhablani</h2>
+            <p class="muted">First-Year B.Tech CS &amp; AI</p>
           </div>
-          <div class="stat">
-            <span class="stat-val">2026+</span>
-            <span class="stat-label">B.Tech CSAI</span>
+          <div class="stats-row depth-1">
+            <div class="stat">
+              <span class="stat-val" id="gh-repos">14</span>
+              <span class="stat-label">Public Repos</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">AI / ML</span>
+              <span class="stat-label">Core Focus</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">NST</span>
+              <span class="stat-label">Rishihood</span>
+            </div>
           </div>
         </div>
       </div>
@@ -94,27 +123,29 @@
 
     <!-- About & Education -->
     <section id="about" class="section container">
-      <div class="section-header">
+      <div class="section-header reveal-3d">
         <span class="mono-label">01 // ABOUT</span>
         <h2>Background &amp; Education</h2>
       </div>
       <div class="about-grid">
-        <div class="card">
-          <h3>Who I Am</h3>
-          <p>
+        <div class="card tilt-card reveal-3d">
+          <div class="card-glare"></div>
+          <h3 class="depth-1">Who I Am</h3>
+          <p class="depth-1">
             I am a first-year B.Tech student specializing in Computer Science and Artificial Intelligence
             at <strong>Newton School of Technology, Rishihood University</strong>. I love digging into
             how modern AI systems actually reason, building practical developer tools powered by local
             LLMs, and shipping clean software from idea to deployment.
           </p>
-          <p>
+          <p class="depth-1">
             Whether it's empirically replicating AI safety papers on open-weights reasoning models or
             building FastAPI backends for real-time repository triage, I enjoy learning by building.
           </p>
         </div>
-        <div class="card edu-card">
-          <h3>Education</h3>
-          <div class="timeline-item">
+        <div class="card edu-card tilt-card reveal-3d">
+          <div class="card-glare"></div>
+          <h3 class="depth-1">Education</h3>
+          <div class="timeline-item depth-1">
             <span class="badge">Present &middot; Year 1</span>
             <h4>B.Tech in Computer Science &amp; Artificial Intelligence</h4>
             <p class="muted">Newton School of Technology, Rishihood University</p>
@@ -129,7 +160,7 @@
 
     <!-- Projects -->
     <section id="projects" class="section container">
-      <div class="section-header">
+      <div class="section-header reveal-3d">
         <span class="mono-label">02 // PROJECTS</span>
         <h2>Featured Work from GitHub</h2>
         <p class="muted">Selected repositories from <a href="https://github.com/Rounak-2008" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/Rounak-2008</a></p>
@@ -137,19 +168,20 @@
 
       <div class="projects-grid">
         <!-- Project 1 -->
-        <article class="card project-card featured">
-          <div class="project-top">
+        <article class="card project-card featured tilt-card reveal-3d">
+          <div class="card-glare"></div>
+          <div class="project-top depth-1">
             <span class="tag tag-accent">AI Safety &middot; Hackathon</span>
             <a href="https://github.com/Rounak-2008/airis-cot-reasoning-shield" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View airis-cot-reasoning-shield on GitHub">
               GitHub &rarr;
             </a>
           </div>
-          <h3>The Reasoning Shield</h3>
-          <p>
+          <h3 class="depth-2">The Reasoning Shield</h3>
+          <p class="depth-1">
             Empirical replications of Unfaithful Chain-of-Thought Explanations (Turpin et al., NeurIPS '23)
             and Sycophancy (Sharma et al., ICLR '24) comparing Qwen3 Mixture-of-Experts vs Dense reasoning LLMs.
           </p>
-          <div class="tech-tags">
+          <div class="tech-tags depth-1">
             <span>Python</span>
             <span>AI Safety</span>
             <span>Qwen3 MoE</span>
@@ -158,19 +190,20 @@
         </article>
 
         <!-- Project 2 -->
-        <article class="card project-card">
-          <div class="project-top">
+        <article class="card project-card tilt-card reveal-3d">
+          <div class="card-glare"></div>
+          <div class="project-top depth-1">
             <span class="tag">Developer Tooling</span>
             <a href="https://github.com/Rounak-2008/Rampart-" target="_blank" rel="noopener noreferrer" class="project-link">
               GitHub &rarr;
             </a>
           </div>
-          <h3>RAMPART</h3>
-          <p>
+          <h3 class="depth-2">RAMPART</h3>
+          <p class="depth-1">
             Repository Automated Monitoring, Pull-request Analysis &amp; Real-time Triage.
             Combines a FastAPI backend, SQLite WAL storage, and local AI inference via Ollama (Gemma 4).
           </p>
-          <div class="tech-tags">
+          <div class="tech-tags depth-1">
             <span>Python</span>
             <span>FastAPI</span>
             <span>SQLite WAL</span>
@@ -179,79 +212,62 @@
         </article>
 
         <!-- Project 3 -->
-        <article class="card project-card">
-          <div class="project-top">
-            <span class="tag">Web App</span>
-            <div class="project-links-group">
-              <a href="https://buildguard108.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link">Live &nearr;</a>
-              <a href="https://github.com/Rounak-2008/BuildGuard108" target="_blank" rel="noopener noreferrer" class="project-link">GitHub &rarr;</a>
-            </div>
-          </div>
-          <h3>BuildGuard108</h3>
-          <p>
-            Deployed web application hosted on Vercel focused on streamlined build monitoring and guardrails.
-          </p>
-          <div class="tech-tags">
-            <span>Web</span>
-            <span>Vercel</span>
-            <span>Frontend</span>
-          </div>
-        </article>
-
-        <!-- Project 4 -->
-        <article class="card project-card">
-          <div class="project-top">
+        <article class="card project-card tilt-card reveal-3d">
+          <div class="card-glare"></div>
+          <div class="project-top depth-1">
             <span class="tag">Data Analytics</span>
             <a href="https://github.com/Rounak-2008/sales_hub" target="_blank" rel="noopener noreferrer" class="project-link">
               GitHub &rarr;
             </a>
           </div>
-          <h3>School Canteen Analytics Hub</h3>
-          <p>
+          <h3 class="depth-2">School Canteen Analytics Hub</h3>
+          <p class="depth-1">
             Python data analysis and visualization tool that processes historical sales data, generates
             graphical performance dashboards, and uses seasonal averaging to forecast demand.
           </p>
-          <div class="tech-tags">
+          <div class="tech-tags depth-1">
             <span>Python</span>
             <span>Data Analysis</span>
             <span>Forecasting</span>
           </div>
         </article>
 
-        <!-- Project 5 -->
-        <article class="card project-card">
-          <div class="project-top">
+        <!-- Project 4 -->
+        <article class="card project-card tilt-card reveal-3d">
+          <div class="card-glare"></div>
+          <div class="project-top depth-1">
             <span class="tag">AI App</span>
             <a href="https://github.com/Rounak-2008/Nutri-Ai-" target="_blank" rel="noopener noreferrer" class="project-link">
               GitHub &rarr;
             </a>
           </div>
-          <h3>Nutri-AI</h3>
-          <p>
+          <h3 class="depth-2">Nutri-AI</h3>
+          <p class="depth-1">
             JavaScript-based nutrition assistant project exploring AI-driven dietary insights and interactive user flows.
           </p>
-          <div class="tech-tags">
+          <div class="tech-tags depth-1">
             <span>JavaScript</span>
             <span>AI</span>
             <span>Web</span>
           </div>
         </article>
 
-        <!-- Project 6 -->
-        <article class="card project-card">
-          <div class="project-top">
+        <!-- Project 5 -->
+        <article class="card project-card tilt-card reveal-3d">
+          <div class="card-glare"></div>
+          <div class="project-top depth-1">
             <span class="tag">Computer Vision &amp; UI</span>
             <div class="project-links-group">
               <a href="https://github.com/Rounak-2008/yolo" target="_blank" rel="noopener noreferrer" class="project-link">YOLO &rarr;</a>
               <a href="https://github.com/Rounak-2008/chat-bot-" target="_blank" rel="noopener noreferrer" class="project-link">ChatBot &rarr;</a>
             </div>
           </div>
-          <h3>YOLO Vision &amp; Web Chat-Bot</h3>
-          <p>
+          <h3 class="depth-2">YOLO Vision &amp; Web Chat-Bot</h3>
+          <p class="depth-1">
             Hands-on computer vision experiments using YOLO in Python alongside a lightweight browser-based
             conversational chatbot interface.
           </p>
-          <div class="tech-tags">
+          <div class="tech-tags depth-1">
             <span>Python</span>
             <span>YOLO</span>
             <span>HTML/CSS</span>
@@ -262,14 +278,15 @@
 
     <!-- Skills -->
     <section id="skills" class="section container">
-      <div class="section-header">
+      <div class="section-header reveal-3d">
         <span class="mono-label">03 // SKILLS</span>
         <h2>Technical Toolkit</h2>
       </div>
       <div class="skills-grid">
-        <div class="card skill-group">
-          <h3>Languages</h3>
-          <div class="tech-tags">
+        <div class="card skill-group tilt-card reveal-3d">
+          <div class="card-glare"></div>
+          <h3 class="depth-1">Languages</h3>
+          <div class="tech-tags depth-1">
             <span>Python</span>
             <span>JavaScript</span>
             <span>HTML5</span>
@@ -277,9 +294,10 @@
             <span>SQL</span>
           </div>
         </div>
-        <div class="card skill-group">
-          <h3>AI &amp; Machine Learning</h3>
-          <div class="tech-tags">
+        <div class="card skill-group tilt-card reveal-3d">
+          <div class="card-glare"></div>
+          <h3 class="depth-1">AI &amp; Machine Learning</h3>
+          <div class="tech-tags depth-1">
             <span>LLM Evaluation</span>
             <span>AI Safety</span>
             <span>Ollama / Local LLMs</span>
@@ -287,13 +305,13 @@
             <span>Data Analysis</span>
           </div>
         </div>
-        <div class="card skill-group">
-          <h3>Frameworks &amp; Tools</h3>
-          <div class="tech-tags">
+        <div class="card skill-group tilt-card reveal-3d">
+          <div class="card-glare"></div>
+          <h3 class="depth-1">Frameworks &amp; Tools</h3>
+          <div class="tech-tags depth-1">
             <span>FastAPI</span>
             <span>SQLite</span>
             <span>Git &amp; GitHub</span>
-            <span>Vercel</span>
             <span>GitHub Pages</span>
           </div>
         </div>
@@ -302,15 +320,16 @@
 
     <!-- Contact -->
     <section id="contact" class="section container">
-      <div class="card contact-card">
-        <span class="mono-label">04 // CONTACT</span>
-        <h2>Let's Connect &amp; Build Together</h2>
-        <p class="muted contact-desc">
+      <div class="card contact-card tilt-card reveal-3d">
+        <div class="card-glare"></div>
+        <span class="mono-label depth-1">04 // CONTACT</span>
+        <h2 class="depth-2">Let's Connect &amp; Build Together</h2>
+        <p class="muted contact-desc depth-1">
           Always open to discussing AI research, hackathon teams, open-source collaborations,
           or exciting tech projects.
         </p>
 
-        <div class="contact-links">
+        <div class="contact-links depth-2">
           <a href="mailto:rounakchhablani.cs@gmail.com" class="btn btn-primary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             rounakchhablani.cs@gmail.com
@@ -320,7 +339,7 @@
           </button>
         </div>
 
-        <div class="social-row">
+        <div class="social-row depth-1">
           <a href="https://github.com/Rounak-2008" target="_blank" rel="noopener noreferrer" class="social-pill">
             GitHub &middot; @Rounak-2008
           </a>
