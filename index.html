@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rounak Chhablani — B.Tech CS &amp; AI Portfolio</title>
+  <title>Hi, I'm Rounak — B.Tech CS &amp; AI Portfolio</title>
   <meta name="description" content="Portfolio of Rounak Chhablani, First-Year B.Tech Computer Science &amp; AI student at Newton School of Technology, Rishihood University." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="is-loading">
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
   <!-- 3D Loading Preloader -->
   <div id="preloader" class="preloader" aria-hidden="false">
     <div class="loader-scene">
@@ -44,10 +47,10 @@
         <span>rounak<span class="accent">.dev</span></span>
       </a>
       <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+        <a href="#about" data-section="about">About</a>
+        <a href="#projects" data-section="projects">Projects</a>
+        <a href="#skills" data-section="skills">Skills</a>
+        <a href="#contact" data-section="contact">Contact</a>
         <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">
           <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
           <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -62,23 +65,32 @@
       <div class="hero-content reveal-3d">
         <div class="status-pill">
           <span class="pulse"></span>
-          <span>B.Tech CS &amp; AI &middot; Newton School of Technology, Rishihood University</span>
+          <span>Open to Internships, AI Research &amp; Hackathons</span>
         </div>
         <h1>
           Hi, I'm <span class="gradient-text">Rounak Chhablani</span>.
         </h1>
+        <div class="typewriter-line" aria-live="polite">
+          <span class="mono-prefix">&gt;_</span>
+          <span id="typewriter-text"></span><span class="type-cursor">|</span>
+        </div>
         <p class="hero-subtitle">
-          First-year Computer Science &amp; Artificial Intelligence undergraduate building
-          AI safety evaluations, automated developer tooling, and interactive full-stack applications.
+          First-year B.Tech Computer Science &amp; AI student at
+          <strong>Newton School of Technology, Rishihood University</strong>.
+          I build AI safety evaluations, automated developer tooling, and data-driven applications.
         </p>
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">Explore Projects</a>
-          <a href="https://github.com/Rounak-2008" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          <a href="#projects" class="btn btn-primary magnetic">View Selected Work</a>
+          <a href="mailto:rounakchhablani.cs@gmail.com" class="btn btn-secondary magnetic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Contact Me
+          </a>
+          <a href="https://github.com/Rounak-2008" target="_blank" rel="noopener noreferrer" class="btn btn-secondary magnetic">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
             GitHub
           </a>
-          <a href="https://www.linkedin.com/in/rounak-chhablani/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <a href="https://www.linkedin.com/in/rounak-chhablani/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary magnetic">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
             LinkedIn
           </a>
         </div>
@@ -101,7 +113,7 @@
           <div class="profile-meta depth-1">
             <p class="mono-label">@Rounak-2008</p>
             <h2>Rounak Chhablani</h2>
-            <p class="muted">First-Year B.Tech CS &amp; AI</p>
+            <p class="muted">B.Tech CS &amp; AI &middot; NST, Rishihood</p>
           </div>
           <div class="stats-row depth-1">
             <div class="stat">
@@ -110,13 +122,41 @@
             </div>
             <div class="stat">
               <span class="stat-val">AI / ML</span>
-              <span class="stat-label">Core Focus</span>
+              <span class="stat-label">Core Track</span>
             </div>
             <div class="stat">
-              <span class="stat-val">NST</span>
-              <span class="stat-label">Rishihood</span>
+              <span class="stat-val">Year 1</span>
+              <span class="stat-label">B.Tech CSAI</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Tech Stack Marquee -->
+    <section class="marquee-section" aria-label="Technologies">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>Python</span><span>&middot;</span>
+          <span>AI Safety &amp; CoT</span><span>&middot;</span>
+          <span>FastAPI</span><span>&middot;</span>
+          <span>Local LLMs (Ollama)</span><span>&middot;</span>
+          <span>JavaScript</span><span>&middot;</span>
+          <span>SQLite WAL</span><span>&middot;</span>
+          <span>Data Analytics</span><span>&middot;</span>
+          <span>HTML5 &amp; CSS3</span><span>&middot;</span>
+          <span>Git &amp; GitHub</span><span>&middot;</span>
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+          <span>Python</span><span>&middot;</span>
+          <span>AI Safety &amp; CoT</span><span>&middot;</span>
+          <span>FastAPI</span><span>&middot;</span>
+          <span>Local LLMs (Ollama)</span><span>&middot;</span>
+          <span>JavaScript</span><span>&middot;</span>
+          <span>SQLite WAL</span><span>&middot;</span>
+          <span>Data Analytics</span><span>&middot;</span>
+          <span>HTML5 &amp; CSS3</span><span>&middot;</span>
+          <span>Git &amp; GitHub</span><span>&middot;</span>
         </div>
       </div>
     </section>
@@ -133,25 +173,27 @@
           <h3 class="depth-1">Who I Am</h3>
           <p class="depth-1">
             I am a first-year B.Tech student specializing in Computer Science and Artificial Intelligence
-            at <strong>Newton School of Technology, Rishihood University</strong>. I love digging into
-            how modern AI systems actually reason, building practical developer tools powered by local
-            LLMs, and shipping clean software from idea to deployment.
+            at <strong>Newton School of Technology, Rishihood University</strong>. I enjoy working at
+            the intersection of AI research and practical software engineering—testing how reasoning
+            models behave under pressure and building fast, reliable developer tools.
           </p>
           <p class="depth-1">
-            Whether it's empirically replicating AI safety papers on open-weights reasoning models or
-            building FastAPI backends for real-time repository triage, I enjoy learning by building.
+            From empirically replicating NeurIPS and ICLR AI safety papers on open-weights models to
+            shipping FastAPI + local-LLM pull-request triage systems, I focus on projects with clear
+            technical depth and measurable outcomes.
           </p>
         </div>
         <div class="card edu-card tilt-card reveal-3d">
           <div class="card-glare"></div>
-          <h3 class="depth-1">Education</h3>
+          <h3 class="depth-1">Education &amp; Highlights</h3>
           <div class="timeline-item depth-1">
             <span class="badge">Present &middot; Year 1</span>
             <h4>B.Tech in Computer Science &amp; Artificial Intelligence</h4>
             <p class="muted">Newton School of Technology, Rishihood University</p>
             <ul class="edu-list">
-              <li>Focus on AI Safety, Reasoning LLMs, Software Engineering &amp; Data Science</li>
-              <li>Active hackathon builder (AIRIS Hackathon 2026 &amp; open-source projects)</li>
+              <li>Core interests: AI Safety, LLM Reasoning, Backend Systems &amp; Data Science</li>
+              <li>AIRIS Hackathon 2026 builder (Reasoning Shield — CoT faithfulness &amp; sycophancy)</li>
+              <li>Actively seeking summer internships, research collaborations &amp; hackathons</li>
             </ul>
           </div>
         </div>
@@ -163,7 +205,7 @@
       <div class="section-header reveal-3d">
         <span class="mono-label">02 // PROJECTS</span>
         <h2>Featured Work from GitHub</h2>
-        <p class="muted">Selected repositories from <a href="https://github.com/Rounak-2008" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/Rounak-2008</a></p>
+        <p class="muted">Curated repositories from <a href="https://github.com/Rounak-2008" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/Rounak-2008</a></p>
       </div>
 
       <div class="projects-grid">
@@ -171,21 +213,23 @@
         <article class="card project-card featured tilt-card reveal-3d">
           <div class="card-glare"></div>
           <div class="project-top depth-1">
-            <span class="tag tag-accent">AI Safety &middot; Hackathon</span>
+            <span class="tag tag-accent">AI Safety &middot; AIRIS Hackathon 2026</span>
             <a href="https://github.com/Rounak-2008/airis-cot-reasoning-shield" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View airis-cot-reasoning-shield on GitHub">
-              GitHub &rarr;
+              Source Code &rarr;
             </a>
           </div>
           <h3 class="depth-2">The Reasoning Shield</h3>
           <p class="depth-1">
             Empirical replications of Unfaithful Chain-of-Thought Explanations (Turpin et al., NeurIPS '23)
             and Sycophancy (Sharma et al., ICLR '24) comparing Qwen3 Mixture-of-Experts vs Dense reasoning LLMs.
+            Built to evaluate where frontier open-weights reasoning explanations diverge from true model behavior.
           </p>
           <div class="tech-tags depth-1">
             <span>Python</span>
             <span>AI Safety</span>
             <span>Qwen3 MoE</span>
             <span>CoT Faithfulness</span>
+            <span>LLM Evaluation</span>
           </div>
         </article>
 
@@ -195,7 +239,7 @@
           <div class="project-top depth-1">
             <span class="tag">Developer Tooling</span>
             <a href="https://github.com/Rounak-2008/Rampart-" target="_blank" rel="noopener noreferrer" class="project-link">
-              GitHub &rarr;
+              Source Code &rarr;
             </a>
           </div>
           <h3 class="depth-2">RAMPART</h3>
@@ -217,7 +261,7 @@
           <div class="project-top depth-1">
             <span class="tag">Data Analytics</span>
             <a href="https://github.com/Rounak-2008/sales_hub" target="_blank" rel="noopener noreferrer" class="project-link">
-              GitHub &rarr;
+              Source Code &rarr;
             </a>
           </div>
           <h3 class="depth-2">School Canteen Analytics Hub</h3>
@@ -233,12 +277,12 @@
         </article>
 
         <!-- Project 4 -->
-        <article class="card project-card tilt-card reveal-3d">
+        <article class="card project-card featured tilt-card reveal-3d">
           <div class="card-glare"></div>
           <div class="project-top depth-1">
-            <span class="tag">AI App</span>
+            <span class="tag">AI Web App</span>
             <a href="https://github.com/Rounak-2008/Nutri-Ai-" target="_blank" rel="noopener noreferrer" class="project-link">
-              GitHub &rarr;
+              Source Code &rarr;
             </a>
           </div>
           <h3 class="depth-2">Nutri-AI</h3>
@@ -248,29 +292,7 @@
           <div class="tech-tags depth-1">
             <span>JavaScript</span>
             <span>AI</span>
-            <span>Web</span>
-          </div>
-        </article>
-
-        <!-- Project 5 -->
-        <article class="card project-card tilt-card reveal-3d">
-          <div class="card-glare"></div>
-          <div class="project-top depth-1">
-            <span class="tag">Computer Vision &amp; UI</span>
-            <div class="project-links-group">
-              <a href="https://github.com/Rounak-2008/yolo" target="_blank" rel="noopener noreferrer" class="project-link">YOLO &rarr;</a>
-              <a href="https://github.com/Rounak-2008/chat-bot-" target="_blank" rel="noopener noreferrer" class="project-link">ChatBot &rarr;</a>
-            </div>
-          </div>
-          <h3 class="depth-2">YOLO Vision &amp; Web Chat-Bot</h3>
-          <p class="depth-1">
-            Hands-on computer vision experiments using YOLO in Python alongside a lightweight browser-based
-            conversational chatbot interface.
-          </p>
-          <div class="tech-tags depth-1">
-            <span>Python</span>
-            <span>YOLO</span>
-            <span>HTML/CSS</span>
+            <span>Web App</span>
           </div>
         </article>
       </div>
@@ -301,8 +323,8 @@
             <span>LLM Evaluation</span>
             <span>AI Safety</span>
             <span>Ollama / Local LLMs</span>
-            <span>YOLO / Computer Vision</span>
             <span>Data Analysis</span>
+            <span>Forecasting</span>
           </div>
         </div>
         <div class="card skill-group tilt-card reveal-3d">
@@ -310,7 +332,7 @@
           <h3 class="depth-1">Frameworks &amp; Tools</h3>
           <div class="tech-tags depth-1">
             <span>FastAPI</span>
-            <span>SQLite</span>
+            <span>SQLite WAL</span>
             <span>Git &amp; GitHub</span>
             <span>GitHub Pages</span>
           </div>
@@ -325,16 +347,16 @@
         <span class="mono-label depth-1">04 // CONTACT</span>
         <h2 class="depth-2">Let's Connect &amp; Build Together</h2>
         <p class="muted contact-desc depth-1">
-          Always open to discussing AI research, hackathon teams, open-source collaborations,
-          or exciting tech projects.
+          Recruiting for AI/SWE internships, forming a hackathon team, or collaborating on open-source?
+          Reach out directly—I'd love to chat.
         </p>
 
         <div class="contact-links depth-2">
-          <a href="mailto:rounakchhablani.cs@gmail.com" class="btn btn-primary">
+          <a href="mailto:rounakchhablani.cs@gmail.com" class="btn btn-primary magnetic">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             rounakchhablani.cs@gmail.com
           </a>
-          <button id="copy-email" class="btn btn-secondary" data-email="rounakchhablani.cs@gmail.com">
+          <button id="copy-email" class="btn btn-secondary magnetic" data-email="rounakchhablani.cs@gmail.com">
             Copy Email
           </button>
         </div>

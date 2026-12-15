@@ -78,6 +78,78 @@ window.addEventListener("pointermove", (e) => {
   glow.style.top = `${e.clientY}px`;
 });
 
+// ==================== SCROLL PROGRESS & ACTIVE NAV ====================
+const progressBar = document.getElementById("scroll-progress");
+const navLinks = document.querySelectorAll(".nav-links a[data-section]");
+const sections = document.querySelectorAll("section[id]");
+
+window.addEventListener("scroll", () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  if (progressBar && docHeight > 0) {
+    progressBar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+  }
+
+  let current = "";
+  sections.forEach((sec) => {
+    if (scrollTop >= sec.offsetTop - 160) {
+      current = sec.getAttribute("id") || "";
+    }
+  });
+  navLinks.forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("data-section") === current);
+  });
+}, { passive: true });
+
+// ==================== TYPEWRITER ROLES ====================
+(() => {
+  const target = document.getElementById("typewriter-text");
+  if (!target) return;
+
+  const roles = [
+    "AI Safety & LLM Evaluation Builder",
+    "B.Tech CS & AI @ Newton School of Technology",
+    "FastAPI & Local-LLM Tooling Developer",
+    "Open-Source & Hackathon Engineer",
+  ];
+
+  let roleIdx = 0;
+  let charIdx = 0;
+  let deleting = false;
+
+  function step() {
+    const word = roles[roleIdx];
+    target.textContent = deleting ? word.slice(0, charIdx--) : word.slice(0, charIdx++);
+
+    let delay = deleting ? 32 : 58;
+    if (!deleting && charIdx > word.length) {
+      deleting = true;
+      delay = 1600;
+    } else if (deleting && charIdx < 0) {
+      deleting = false;
+      roleIdx = (roleIdx + 1) % roles.length;
+      charIdx = 0;
+      delay = 320;
+    }
+    setTimeout(step, delay);
+  }
+
+  step();
+})();
+
+// ==================== MAGNETIC BUTTONS ====================
+document.querySelectorAll(".magnetic").forEach((btn) => {
+  btn.addEventListener("pointermove", (e) => {
+    const rect = btn.getBoundingClientRect();
+    const dx = (e.clientX - rect.left - rect.width / 2) * 0.22;
+    const dy = (e.clientY - rect.top - rect.height / 2) * 0.22;
+    btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+  });
+  btn.addEventListener("pointerleave", () => {
+    btn.style.transform = "";
+  });
+});
+
 // ==================== 3D PERSPECTIVE TILT CARDS ====================
 document.querySelectorAll(".tilt-card").forEach((card) => {
   const maxTilt = 9;
