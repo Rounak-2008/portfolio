@@ -107,10 +107,10 @@ window.addEventListener("scroll", () => {
   if (!target) return;
 
   const roles = [
+    "Quantitative Research & Finance Enthusiast",
     "AI Safety & LLM Evaluation Builder",
     "B.Tech CS & AI @ Newton School of Technology",
     "FastAPI & Local-LLM Tooling Developer",
-    "Open-Source & Hackathon Engineer",
   ];
 
   let roleIdx = 0;
